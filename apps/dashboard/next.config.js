@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  pageExtensions: ["legacy.ts", "tsx", "ts", "jsx", "js"],
   reactStrictMode: true,
   eslint: {
     ignoreDuringBuilds: true,
