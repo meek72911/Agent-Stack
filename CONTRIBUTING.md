@@ -1,62 +1,9 @@
-# Contributing to AgentStack
+# Contribute to AgentStack
 
-Thank you for your interest in contributing to AgentStack! We're building the future of AI agent orchestration and we're excited to have you join us.
+1. Add or update a tool in [catalog.ts](apps/dashboard/lib/tool-library/catalog.ts). Use a unique lowercase ID and an existing collection ID.
+2. Check the canonical repository, its license, and the upstream docs or release instructions. Record supported platforms, what setup takes, any account or API costs, and a small action that someone can try. Link to the official instructions and license.
+3. Add search keywords people would use for the task. If a tool is the default or an alternative, update the relevant entry in [guides.ts](apps/dashboard/lib/tool-library/guides.ts). Confirm the guide steps and expected result still match the tool.
+4. Add a `tested` note only after running the tool yourself. Include the version if available, environment, exact action, and result. A docs check alone does not earn the Tested label.
+5. Run `npm run build --prefix apps/dashboard` after installing dependencies as described in the [README](README.md). Try the task search and the guide link on a narrow screen and include the checks you ran in your pull request.
 
-## How to Contribute
-
-1. **Find an Issue**: Browse our [issue tracker](https://github.com/agentstack/agentstack/issues) for "good first issues."
-2. **Fork and Clone**: Fork the repository and clone it locally.
-3. **Branch**: Create a new branch for your feature or bugfix.
-4. **Develop**: Make your changes. See the [local development](#local-development) section below.
-5. **Test**: Ensure all tests pass.
-6. **Pull Request**: Submit a PR to the `main` branch.
-
-## Local Development
-
-### Prerequisites
-
-- Node.js 20+
-- Python 3.12+
-- Supabase CLI
-- Docker
-
-### Setup
-
-1. **Monorepo install**:
-   ```bash
-   npm install
-   ```
-
-2. **Backend Setup**:
-   ```bash
-   cd apps/api
-   python -m venv venv
-   source venv/bin/activate # or venv\Scripts\activate on Windows
-   pip install -r requirements.txt
-   ```
-
-3. **Frontend Setup**:
-   ```bash
-   cd apps/dashboard
-   cp .env.example .env.local
-   ```
-
-4. **Run Dev**:
-   ```bash
-   npm run dev
-   ```
-
-## Development Standards
-
-- **Python**: Follow PEP 8. Use type hints for everything.
-- **TypeScript**: No `any`. Use strict typing and Functional Components with Hooks.
-- **Tailwind**: Use Shadcn/UI primitives wherever possible.
-- **Git**: Use semantic commit messages (e.g., `feat:`, `fix:`, `docs:`, `style:`).
-
-## Questions?
-
-Join our [Discord](https://discord.gg/agentstack) or open a Discussion on GitHub.
-
----
-
-By contributing, you agree that your contributions will be licensed under the [AGPL-3.0 License](LICENSE).
+Contributions are licensed under the [AGPL-3.0](LICENSE).

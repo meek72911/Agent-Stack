@@ -79,4 +79,16 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+// Keep the agent platform available to maintainers while exporting the public library.
+const libraryConfig = {
+  output: "export",
+  trailingSlash: true,
+  pageExtensions: ["library.tsx", "library.ts"],
+  eslint: {
+    dirs: ["app/page.library.tsx", "app/layout.library.tsx", "app/guides", "app/tools", "components/tool-library", "lib/tool-library"],
+  },
+  typescript: { tsconfigPath: "tsconfig.library.json" },
+  reactStrictMode: true,
+};
+
+module.exports = process.env.AGENTSTACK_LEGACY_PLATFORM === "1" ? nextConfig : libraryConfig;

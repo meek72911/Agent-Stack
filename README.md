@@ -1,112 +1,30 @@
 # AgentStack
 
-> **Workflows first. Agents underneath.**  
-> The open-source AI orchestrator for agencies and developers. Build, debug, and deploy multi-agent workflows in minutes.
+AgentStack is a task-first library for finding and trying open-source developer tools. Start with a task, choose a guide, and get a tool running.
 
-AgentStack lets you build production-ready AI workflows by bringing your own API keys (BYOK). Choose from 82 specialist agents or build your own specialist teams.
+The first three collections cover website launch checks, phone-to-PC file transfer, and Android release preparation. The site also includes a screenshot comparer that processes images locally in your browser.
 
-## 🚀 Key Features
+## Run locally
 
-- **Workflow-First Design**: Users interact with goal-oriented workflows; AgentStack handles the complex multi-agent orchestration internally.
-- **BYOK (Bring Your Own Key)**: Support for OpenAI, Anthropic, Gemini, Groq, and more via LiteLLM.
-- **SSE Streaming**: Real-time token-by-token streaming for a snappy UI experience.
-- **RAG & File Support**: Upload PDFs, Docx, or text files to ground your agents in custom data.
-- **Observability**: Step-by-step execution timeline, token usage, and cost tracking.
-- **Agency Ready**: Multitenant workspaces, usage reports, and workflow cloning.
-- **Self-Hostable**: Single `docker-compose up` to run your own instances.
+Use Node.js 22 and npm.
 
-## Architecture
-
-```
-agentstack/
-├── apps/
-│   ├── api/           # FastAPI backend (Python 3.12+)
-│   └── dashboard/     # Next.js 14 frontend (TypeScript)
-├── packages/
-│   ├── shared-types/  # TypeScript types shared across apps
-│   ├── plugin-sdk/    # Agent plugin development kit
-│   └── ui/            # Shared UI primitives
-├── supabase/
-│   ├── config.toml    # Local Supabase config
-│   ├── migrations/    # Database schema migrations
-│   └── seeds/         # Seed data (plans, 82 agent templates)
-└── infrastructure/
-    ├── docker-compose.yml
-    └── Dockerfile.*
+```sh
+npm ci --prefix apps/dashboard --workspaces=false --legacy-peer-deps
+npm run dev --prefix apps/dashboard
 ```
 
-## Tech Stack
+Open http://localhost:3000. The tool library needs no credentials or backend services.
 
-| Layer | Technology |
-|-------|------------|
-| Frontend | Next.js 14, TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, Zustand |
-| Backend | FastAPI, Python 3.12+, Pydantic v2, async/await |
-| Database | Supabase (PostgreSQL 15), Row-Level Security |
-| Cache | Redis (rate limiting, sessions, pub/sub via BullMQ) |
-| Auth | Supabase Auth (JWT, OAuth: GitHub, Google) |
-| Payments | Stripe (subscriptions, usage-based billing) |
-| Storage | Cloudflare R2 (zero egress) |
-| Infra | Docker, Railway, Render, Turborepo |
+Run `npm run build --prefix apps/dashboard` to produce the static site in `apps/dashboard/out`. Serve that folder using a web server when testing the built site.
 
-## Quick Start
+## Contribute
 
-### Prerequisites
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add an entry, check upstream details, or record a test.
 
-- Node.js 20+
-- pnpm 8+
-- Python 3.12+
-- Docker (for local Supabase/Redis)
-
-### Local Setup
-
-```bash
-# Install dependencies
-pnpm install
-
-# Setup Backend Environment
-cd apps/api
-cp .env.example .env
-
-# Setup Frontend Environment
-cd ../dashboard
-cp .env.example .env.local
-
-# Start development servers (from root)
-cd ../..
-pnpm dev
-```
-
-This starts:
-- Dashboard: http://localhost:3000
-- API: http://localhost:8000
-- Supabase Studio: http://localhost:54323
-
-### Deployment
-
-AgentStack is designed to be deployed on **Vercel** (Frontend), **Render/Railway** (Backend), and **Supabase** (Database).
-
-1. **Database**: Push migrations to Supabase using `npx supabase db push`.
-2. **Backend**: Deploy `apps/api` to Render. Ensure `DATABASE_URL` and `SUPABASE_SECRET_KEY` are set.
-3. **Frontend**: Deploy `apps/dashboard` to Vercel.
-
-## Project Structure
-
-### API (`apps/api/`)
-
-- `app/routers/` -- FastAPI route handlers (Auth, Agents, Workflows, Executions, Files)
-- `app/services/` -- Business logic layer (Orchestration Engine, R2 Service, File Extractor)
-- `app/schemas/` -- Pydantic request/response models
-- `app/middleware/` -- Auth, rate limiting, plan enforcement
-
-### Dashboard (`apps/dashboard/`)
-
-- `app/` -- Next.js App Router pages
-- `components/` -- React components (Workflows UI, Agent Builder, Command Palette)
-- `stores/` -- Zustand state management
-- `hooks/` -- Custom React hooks for data fetching (SWR)
-- `lib/` -- Utilities and API client (Supabase SSR)
+The original agent platform is available on the [archive branch](https://github.com/meek72911/Agent-Stack/tree/archive/agent-platform). Its API, database, and dashboard source remain in this repository. To work on the original dashboard in this branch, set `AGENTSTACK_LEGACY_PLATFORM=1` with the original platform environment configured.
 
 ## License
 
-GNU Affero General Public License v3.0 (AGPL-3.0). See [LICENSE](LICENSE) for more information.
+GNU Affero General Public License v3.0. See [LICENSE](LICENSE). The listed tools use their respective upstream licenses.
+
 Copyright (c) 2026 AgentStack LLC.
